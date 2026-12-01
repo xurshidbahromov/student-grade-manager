@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+branch=$(git symbolic-ref --quiet --short HEAD)
+git push -u origin "$branch"
