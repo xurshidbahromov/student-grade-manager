@@ -11,6 +11,7 @@ pipeline {
     }
 
     environment {
+        PATH+DOCKER = '/Applications/Docker.app/Contents/Resources/bin'
         IMAGE_NAME = 'student-grade-manager'
         CONTAINER_NAME = 'grade-manager'
         DATA_VOLUME = 'student-grade-data'
@@ -90,7 +91,7 @@ pipeline {
             echo 'Pipeline failed. Check console output.'
 
             sh '''
-                docker ps -a --filter "name=$CONTAINER_NAME"
+                docker ps -a --filter "name=$CONTAINER_NAME" || true
                 docker logs --tail 50 "$CONTAINER_NAME" || true
             '''
         }
