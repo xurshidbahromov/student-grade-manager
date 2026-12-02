@@ -105,6 +105,10 @@ def count_registered_students(records):
     return len(records)
 
 
+def get_status(grade):
+    return "Passed" if grade >= 60 else "Failed"
+
+
 students, next_student_id = load_state()
 
 
@@ -141,12 +145,15 @@ def index():
             except ValueError:
                 error = "Grade must be an integer."
             else:
-                student = {"id": next_student_id, "name": name, "grade": grade}
-                updated_students = students + [student]
-                save_state(updated_students, next_student_id + 1)
-                students.append(student)
-                next_student_id += 1
-                return redirect(url_for("index"))
+                if not grades.is_valid_grade(grade):
+                    error = "Grade must be between 0 and 100."
+                else:
+                    student = {"id": next_student_id, "name": name, "grade": grade}
+                    updated_students = students + [student]
+                    save_state(updated_students, next_student_id + 1)
+                    students.append(student)
+                    next_student_id += 1
+                    return redirect(url_for("index"))
 
     status_code = 400 if error else 200
     return render_index(error, name, grade_text), status_code
