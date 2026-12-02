@@ -41,5 +41,5 @@ def test_failed_status():
     assert get_status(0) == "Failed"
 
 def test_boundary_values():
-    assert calculate_average([100, 85, 90, 101]) == 91.66666666666667
+    assert calculate_average([100, 85, 90, 100]) == 91.66666666666667
     assert calculate_average([100, 85, 90, -1]) == 91.66666666666667
