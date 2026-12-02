@@ -11,7 +11,7 @@ pipeline {
     }
 
     environment {
-        PATH+DOCKER = '/Applications/Docker.app/Contents/Resources/bin'
+        DOCKER_CLI = '/Applications/Docker.app/Contents/Resources/bin/docker'
         IMAGE_NAME = 'student-grade-manager'
         CONTAINER_NAME = 'grade-manager'
         DATA_VOLUME = 'student-grade-data'
@@ -28,7 +28,7 @@ pipeline {
         stage('Test') {
             steps {
                 sh '''
-                    docker run --rm \
+                    "$DOCKER_CLI" run --rm \
                       -v "$WORKSPACE:/app:ro" \
                       -w /app \
                       python:3.12-slim \
@@ -45,7 +45,7 @@ pipeline {
         stage('Build') {
             steps {
                 sh '''
-                    docker build \
+                    "$DOCKER_CLI" build \
                       -t "$IMAGE_NAME:$BUILD_NUMBER" .
                 '''
             }
@@ -54,9 +54,9 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                    docker rm -f "$CONTAINER_NAME" || true
+                    "$DOCKER_CLI" rm -f "$CONTAINER_NAME" || true
 
-                    docker run -d \
+                    "$DOCKER_CLI" run -d \
                       --name "$CONTAINER_NAME" \
                       -p "127.0.0.1:$HOST_PORT:5000" \
                       -v "$DATA_VOLUME:/data" \
@@ -91,8 +91,8 @@ pipeline {
             echo 'Pipeline failed. Check console output.'
 
             sh '''
-                docker ps -a --filter "name=$CONTAINER_NAME" || true
-                docker logs --tail 50 "$CONTAINER_NAME" || true
+                "$DOCKER_CLI" ps -a --filter "name=$CONTAINER_NAME" || true
+                "$DOCKER_CLI" logs --tail 50 "$CONTAINER_NAME" || true
             '''
         }
     }
