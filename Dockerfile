@@ -5,7 +5,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app.py .
+COPY app.py grades.py ./
 RUN mkdir -p /data
 COPY students.json /data/students.json
 ENV STUDENTS_FILE=/data/students.json

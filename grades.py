@@ -1,7 +1,8 @@
 def calculate_average(grades):
-    if not grades:
+    valid_grades = [grade for grade in grades if is_valid_grade(grade)]
+    if not valid_grades:
         return 0
-    return sum(grades) / len(grades)
+    return sum(valid_grades) / len(valid_grades)
 
 def get_highest_grade(grades):
     if not grades:
